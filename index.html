@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation (Visual Only) -->
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="logo.webp" alt="FinDash Logo" class="logo-image">
+                <span>FinDash</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><span class="icon">dashboard</span>Dashboard</li>
+                <li><span class="icon">account_balance_wallet</span>Wallet</li>
+                <li><span class="icon">analytics</span>Analytics</li>
+                <li><span class="icon">settings</span>Settings</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Overview</h1>
+                <div class="user-profile">
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="card summary-card income">
+                    <h3>Total Income</h3>
+                    <p class="amount" id="total-income">$0</p>
+                    <div class="trend up">+0% this month</div>
+                </div>
+                <div class="card summary-card expenses">
+                    <h3>Total Expenses</h3>
+                    <p class="amount" id="total-expenses">$0</p>
+                    <div class="trend down">-0% this month</div>
+                </div>
+                <div class="card summary-card subscriptions">
+                    <h3>Active Subscriptions</h3>
+                    <p class="amount" id="total-subscriptions">$0</p>
+                    <span class="sub-count" id="sub-count">0 Detected</span>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="card chart-card">
+                    <h3>Expenses by Category</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="card chart-card">
+                    <h3>Monthly Cash Flow</h3>
+                    <div class="chart-container">
+                        <canvas id="flowChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recurring Payments & Recent Transactions -->
+            <div class="lists-grid">
+                <div class="card list-card">
+                    <h3>Detected Subscriptions</h3>
+                    <ul class="item-list" id="subscription-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                <div class="card list-card">
+                    <h3>Recent Transactions</h3>
+                    <ul class="item-list" id="transaction-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
